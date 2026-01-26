@@ -1,0 +1,41 @@
+import React from "react";
+import { FaSearch, FaUser, FaUserPlus } from "react-icons/fa";
+
+
+class Navbar extends React.Component{
+    render(){
+        return(
+            <nav className="bg-[#040404] h-20 w-full flex justify-between items-center">
+                <div className="flex items-center m-3">
+                    <img className="h-15 w-15 mr-4 rounded-2xl" src="https://avatars.githubusercontent.com/u/111296714?s=200&v=4" alt="" />
+                    <div className="font-bold text-3xl">
+                        <span className="text-white">anime</span>
+                        <span className="text-[#E74FA3]">cix</span>
+                    </div>
+                </div>
+                <div>
+                    <ul className="text-[#818181] flex gap-5">
+                        <li>Ana Sayfa</li>
+                        <li>Animeler</li>
+                        <li>Turler</li>
+                        <li>Popiler</li>
+                        <li>Yeni Eklenen</li>
+                    </ul>
+                </div>
+                <div className="flex items-center">
+                    <div className="bg-[#121212] flex items-center h-10 rounded-md">
+                        <FaSearch className="text-[#514848] m-4"/>
+                        <input className="text-[#818181] border-0 outline-0" type="text" placeholder="Anime ara..."/>
+                    </div>
+                    <div className="flex m-3 items-center">
+                        <button className="bg-transparent h-8 flex items-center mr-3 font-bold rounded-md p-2 border-1 border-[#514848] text-white"><FaUser size={15} className="mr-2"/>Giris Yap</button>
+                        <button className="bg-[#E74FA3] h-9 flex items-center mr-3 font-bold rounded-md p-2 border-1 border-[#514848] text-white"><FaUserPlus className="mr-2"/>Kayit Ol</button>
+ 
+                    </div>
+                </div>
+            </nav>
+        )
+    }
+}
+
+export default Navbar
