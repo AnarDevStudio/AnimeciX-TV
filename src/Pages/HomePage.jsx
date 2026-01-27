@@ -10,6 +10,7 @@ class HomePage extends React.Component{
                 <Navbar/>
                 <Carousel/>
                 <AnimeContainer name="Popiler Animeler" />
+                <AnimeContainer name="Yeni Cixanlar" />
             </div>  
         )
     }

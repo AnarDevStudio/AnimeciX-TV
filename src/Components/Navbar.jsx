@@ -9,17 +9,17 @@ class Navbar extends React.Component{
                 <div className="flex items-center m-3">
                     <img className="h-15 w-15 mr-4 rounded-2xl" src="https://avatars.githubusercontent.com/u/111296714?s=200&v=4" alt="" />
                     <div className="font-bold text-3xl">
-                        <span className="text-white">anime</span>
-                        <span className="text-[#E74FA3]">cix</span>
+                        <span className="text-white">animeci</span>
+                        <span className="text-[#E74FA3]">X</span>
                     </div>
                 </div>
                 <div>
                     <ul className="text-[#818181] flex gap-5">
-                        <li>Ana Sayfa</li>
-                        <li>Animeler</li>
-                        <li>Turler</li>
-                        <li>Popiler</li>
-                        <li>Yeni Eklenen</li>
+                        <li className="hover:text-[#E24EA0] transition-all cursor-pointer" tabIndex={0}>Ana Sayfa</li>
+                        <li className="hover:text-[#E24EA0] transition-all cursor-pointer">Animeler</li>
+                        <li className="hover:text-[#E24EA0] transition-all cursor-pointer">Turler</li>
+                        <li className="hover:text-[#E24EA0] transition-all cursor-pointer">Popiler</li>
+                        <li className="hover:text-[#E24EA0] transition-all cursor-pointer">Yeni Eklenen</li>
                     </ul>
                 </div>
                 <div className="flex items-center">
