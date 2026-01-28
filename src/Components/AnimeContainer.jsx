@@ -2,6 +2,8 @@ import React from "react";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { TiStar } from "react-icons/ti";
 
+
+
 class AnimeContainer extends React.Component {
     constructor(props) {
         super(props);
@@ -23,7 +25,7 @@ class AnimeContainer extends React.Component {
             })
         })
     }
-#E24EA0
+
     render() {
         return (
             <div className="text-2xl text-white ml-5 mt-30 font-bold">

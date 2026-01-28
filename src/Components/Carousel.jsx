@@ -6,9 +6,10 @@ class Carousel extends React.Component{
     render(){
         return(
             <div>
+                <img className="absolute top-0 z-[-10] drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]" src="https://occ-0-8407-2219.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABSSdSBMo_cJuIznPoxW1gKQlmrcuEYUmsLqHLZ5mCjS0Df5TEGvvMxh_DqUL0F7X1aDUEBDiYYPct6-OWD54Fsy-zBhzXK7Pd0F0.jpg?r=e24"  alt="" />                
                 <div className="text-white mt-30 ml-5">
                     <div className="bg-[#E74FA3] w-25 rounded-2xl text-center font-bold">
-                        Yeni Sezon
+                        Yeni Sezon 
                     </div>
                     <p className="font-extrabold text-5xl mt-4">Frieren Yolculugun Sonunda</p>
                     <div className="w-130 mt-4">
