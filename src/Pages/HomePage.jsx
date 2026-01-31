@@ -6,7 +6,7 @@ import AnimeContainer from "../Components/AnimeContainer"
 class HomePage extends React.Component{
     render(){
         return(
-            <div className="select-none">
+            <div className="select-none overflow-hidden">
                 <Navbar/>
                 <Carousel/>
                 <AnimeContainer name="Popiler Animeler" />

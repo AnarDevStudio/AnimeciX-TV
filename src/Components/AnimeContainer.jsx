@@ -1,20 +1,16 @@
 import React from "react";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import { TiStar } from "react-icons/ti";
-
-
+import { playAudioFade, playAudioOpen } from "../SoundManager"
 
 class AnimeContainer extends React.Component {
     constructor(props) {
         super(props);
-
         this.state = {
             animeList: [],
             loading: true
         }
-
     }
-
     componentDidMount(){
         fetch("https://api.jikan.moe/v4/top/anime")
         .then(res => res.json())
@@ -25,35 +21,31 @@ class AnimeContainer extends React.Component {
             })
         })
     }
-
     render() {
         return (
             <div className="text-2xl text-white ml-5 mt-30 font-bold">
                 <p className="absolute">{this.props.name}</p>  
                 <div className="justify-end w-auto flex mr-5">
-                    <div className="p-3 rounded-full bg-[#121212]">
+                    <div tv-focus="true" tabIndex={0} className="p-3 rounded-full bg-[#121212] outline-none focus:bg-[#E74FA3] transition-all">
                         <IoIosArrowBack/>
                     </div>
-                    <div className="p-3 rounded-full bg-[#121212] ml-2">
+                    <div tv-focus="true" tabIndex={0} className="p-3 rounded-full bg-[#121212] ml-2 outline-none focus:bg-[#E74FA3] transition-all">
                         <IoIosArrowForward/>
                     </div>
                 </div>
-                <div className="mt-5 flex items-center overflow-auto">
+                <div className="mt-5 flex items-center overflow-auto p-5 -m-5">
                     {this.state.animeList.map((index) => (
-                        <div key={index.mal_id} className="relative min-w-60 h-90 bg-white rounded-2xl mr-5 overflow-hidden">
+                        <div tv-focused="playAudioFade()" tv-enter="playAudioOpen()" tv-focus="true" tabIndex={0} key={index.mal_id} className="relative min-w-60 h-90 bg-white rounded-2xl mr-5 overflow-hidden outline-none transition-all duration-300 focus:scale-110 focus:z-50 focus:ring-4 focus:ring-[#E74FA3]">
                             <img src={index.images.jpg.image_url} className="h-full w-full object-cover rounded-2xl" />
-
                             <div className="absolute text-[15px] flex items-center top-2 right-2 z-20 bg-black/60 p-1 rounded-md">
                                 <TiStar color="yellow" size={20} />
                                 {index.score}
                             </div>
-                            </div>
-
+                        </div>
                     ))}
                 </div>
             </div>
         );
     }
 }
-
 export default AnimeContainer;
