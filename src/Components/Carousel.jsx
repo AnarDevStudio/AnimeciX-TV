@@ -1,7 +1,7 @@
 import React from "react";
 import { IoMdPlay } from "react-icons/io";
 import { TbInfoCircleFilled } from "react-icons/tb";
-import "../SoundManager"
+import {playAudioOpen, playAudioFade} from "../SoundManager"
 
 class Carousel extends React.Component{
     render(){
@@ -18,8 +18,8 @@ class Carousel extends React.Component{
                     </div>
                 </div>
                 <div className="mt-4 ml-5 flex">
-                    <button tv-focus="true" tv-focused="playAudio()" className="flex outline-0 focus:scale-110 transition-all w-40 mr-3 justify-center items-center p-3 rounded-md text-white bg-[#E74FA3]"><IoMdPlay className="mr-2"/>Simdi Izle</button>
-                    <button tv-focus="true" tv-focused="playAudio()" className="flex outline-0  focus:scale-110 transition-all  w-35 justify-center items-center p-3 rounded-md text-white bg-[#0E0F0C]"><TbInfoCircleFilled className="mr-2"/>Detaylar</button>
+                    <button tv-focus="true" tv-focused="playAudioFade()" className="flex outline-0 focus:scale-110 transition-all w-40 mr-3 justify-center items-center p-3 rounded-md text-white bg-[#E74FA3]"><IoMdPlay className="mr-2"/>Simdi Izle</button>
+                    <button tv-focus="true" tv-focused="playAudioFade()" className="flex outline-0  focus:scale-110 transition-all  w-35 justify-center items-center p-3 rounded-md text-white bg-[#0E0F0C]"><TbInfoCircleFilled className="mr-2"/>Detaylar</button>
                 </div>
             </div>
         )

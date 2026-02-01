@@ -4,8 +4,8 @@ import OpenEffect from "./Sounds/OpenEffect.wav";
 const fadeAudio = new Audio(FadeEffect);
 const openAudio = new Audio(OpenEffect);
 
-fadeAudio.volume = 0.1;
-openAudio.volume = 0.1;
+fadeAudio.volume = 1;
+openAudio.volume = 1;
 
 export const playAudioFade = () => {
     fadeAudio.currentTime = 0;
