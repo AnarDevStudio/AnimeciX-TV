@@ -7,7 +7,6 @@ class HomePage extends React.Component{
     render(){
         return(
             <div className="select-none overflow-hidden">
-                <Navbar/>
                 <Carousel/>
                 <AnimeContainer name="Popiler Animeler" />
                 <AnimeContainer name="Yeni Cixanlar" />

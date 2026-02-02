@@ -49,7 +49,7 @@ class AnimeContainer extends React.Component {
                 
                 <div ref={this.scrollRef} className="mt-5 flex items-center overflow-x-hidden scroll-smooth p-5 -m-5">
                     {this.state.animeList.map((index) => (
-                        <div tv-focused="playAudioFade()" tv-enter="playAudioOpen()" tv-focus="true" tabIndex={0} key={index.mal_id} className="relative min-w-60 h-90 bg-white rounded-2xl mr-5 overflow-hidden outline-none transition-all duration-300 focus:scale-110 focus:z-50 focus:ring-4 focus:ring-[#E74FA3]">
+                        <div tv-focused="playAudioOpen()" tv-enter="playAudioFade()" tv-focus="true" tabIndex={0} key={index.mal_id} className="relative min-w-60 h-90 bg-white rounded-2xl mr-5 overflow-hidden outline-none transition-all duration-300 focus:scale-110 focus:z-50 focus:ring-4 focus:ring-[#E74FA3]">
                             <img src={index.images.jpg.image_url} className="h-full w-full object-cover rounded-2xl" />
                             <div className="absolute text-[15px] flex items-center top-2 right-2 z-20 bg-black/60 p-1 rounded-md">
                                 <TiStar color="yellow" size={20} />
