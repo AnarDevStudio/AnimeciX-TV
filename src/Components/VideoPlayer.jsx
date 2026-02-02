@@ -15,10 +15,11 @@ export default function VideoPlayer(props) {
   const [playedSeconds, setPlayedSeconds] = useState(0);
   const [IsMuted, setIsMuted] = useState(false)
   const [Duration, setDuration] = useState(0)
-
+  const [canSeek, setCanSeek] = useState(false)
 
   const playerRef = useRef(null);
   const videoRef = useRef(null);
+  const rangeRef = useRef(null);
 
   const formatTime = (seconds) => {
     if (isNaN(seconds) || seconds === 0) return '0:00';
@@ -35,7 +36,6 @@ export default function VideoPlayer(props) {
     setIsMuted(prev => !prev);
   };
 
-  // Örnek: Fullscreen TV-event
   const ToggleFullscreen = () => {
     if (typeof window.ReactNativeWebView === "undefined") {
       const elem = videoRef.current;
@@ -54,24 +54,41 @@ export default function VideoPlayer(props) {
     }
   };
 
-
   useEffect(() => {
     window.TogglePlay = TogglePlay;
     window.ToogleMuted = ToogleMuted;
     window.ToggleFullscreen = ToggleFullscreen;
+    window.EnableSeek = () => setCanSeek(true);
+    window.DisableSeek = () => setCanSeek(false);
+
+    const handleKey = (e) => {
+      if (!canSeek) return;
+      if (document.activeElement !== rangeRef.current) return;
+
+      if (e.key === "ArrowRight") {
+        const next = Math.min(playedSeconds + 10, Duration);
+        setPlayedSeconds(next);
+        playerRef.current.seekTo(next, 'seconds');
+      }
+
+      if (e.key === "ArrowLeft") {
+        const prev = Math.max(playedSeconds - 10, 0);
+        setPlayedSeconds(prev);
+        playerRef.current.seekTo(prev, 'seconds');
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
 
     return () => {
       delete window.TogglePlay;
       delete window.ToogleMuted;
       delete window.ToggleFullscreen;
+      delete window.EnableSeek;
+      delete window.DisableSeek;
+      window.removeEventListener("keydown", handleKey);
     };
-  }, [TogglePlay, ToogleMuted, ToggleFullscreen]);
-
-
-  const handleVolumeChange = (e) => {
-    const val = parseInt(e.target.value) / 100; 
-    setVolume(val);
-  };
+  }, [canSeek, playedSeconds, Duration]);
 
   return (
     <>
@@ -91,21 +108,25 @@ export default function VideoPlayer(props) {
             config={{
               youtube: {
                 playerVars: {
-                  controls: 0, // YouTube kontrollerlərini gizlət
-                  modestbranding: 1, // YouTube brendini azaldır
-                  rel: 0 // əlaqəli videoları göstərmir
+                  controls: 0,
+                  modestbranding: 1,
+                  rel: 0
                 }
               }
             }}
           />
       </div>
 
-      {/*vidyo vaxti spinner ile ileri ve geri onchange ile*/}
       <div className='w-full flex justify-center items-center h-[40px] accent-white p-2'>
         <h1 className='text-2xl text-white pr-3 '>{formatTime(playedSeconds)}</h1>
         <input
+          ref={rangeRef}
           type="range"
-          className='w-full p-2 mr-2'
+          tv-focus="true"
+          tv-focused="EnableSeek()"
+          tv-blur="DisableSeek()"
+          tabIndex={0}
+          className='w-full p-2 mr-2 focus:outline-pink-500'
           min={0}
           max={Duration}
           value={playedSeconds}
@@ -118,30 +139,18 @@ export default function VideoPlayer(props) {
         />
       </div>
 
-      {/* Idare Duymeleri Play/Pause*/}
       <div className='justify-evenly flex items-center h-[70px]'>
         <div tv-focus="true" tv-enter="TogglePlay()" tabIndex={0} onClick={TogglePlay} className='cursor-pointer outline-0 focus:scale-125 transition-all focus:text-pink-600 text-white md:text-4xl text-3xl'>
           {isPlay ? <FaPause /> : <FaPlay />}
         </div>
 
-        {/* Deyisdirelecek ve eyni zamanda divin icine koyulacak */}
-        <PiScreencastBold className='cursor-pointer text-white md:text-5xl text-2xl'/>
+        <PiScreencastBold tv-focus="true" tabIndex={0} className='cursor-pointer focus:scale-125 outline-0 transition-all focus:text-pink-600 text-white md:text-5xl text-2xl'/>
         <BsFullscreen tv-focus="true" tv-enter="ToggleFullscreen()" tabIndex={0} className='cursor-pointer focus:scale-125 outline-0 transition-all focus:text-pink-600 text-white md:text-4xl text-2xl' onClick={ToggleFullscreen}/>
         
-        
-        {/* Ses Seviyesi */}
         <div className='flex justify-center items-center'>
           <div tv-focus="true" tv-enter="ToogleMuted()" onClick={ToogleMuted} tabIndex={0} className='cursor-pointer outline-0 focus:scale-150 transition-all focus:text-pink-600 text-white md:text-4xl text-3xl'>
             {IsMuted ? <FaVolumeMute/> : <FaVolumeUp/>}
           </div>
-          <input
-            type="range"
-            min={0}
-            max={100}
-            value={volume * 100}
-            onChange={handleVolumeChange}
-            className="w-[100px] accent-white border-white ml-3"
-          />
         </div>
       </div>
     </div>
