@@ -5,6 +5,8 @@ import { TbInfoCircleFilled } from "react-icons/tb";
 class AnimeDetailPage extends React.Component{
     render(){
         return(
+            <>
+            <img className="absolute top-0 z-[-10] drop-shadow-[0_20px_30px_rgba(0,0,0,0.8)] [mask-image:linear-gradient(to_bottom,black_10%,transparent_100%)]" src="https://occ-0-8407-2219.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABSSdSBMo_cJuIznPoxW1gKQlmrcuEYUmsLqHLZ5mCjS0Df5TEGvvMxh_DqUL0F7X1aDUEBDiYYPct6-OWD54Fsy-zBhzXK7Pd0F0.jpg?r=e24"  alt="" />                
             <div className="text-white mt-10 ml-10 select-none">
                 <div>
                     <div>
@@ -53,7 +55,8 @@ class AnimeDetailPage extends React.Component{
                         })}
                     </div>
                 </div>
-                </div>
+            </div>
+            </>
         )
     }
 }
