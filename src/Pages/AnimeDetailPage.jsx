@@ -53,7 +53,15 @@ const AnimeDetailPage = () => {
                     </div>
                 </div>
                 <div className="mt-13 w-full">
-                    <p className="text-2xl font-bold ml-2">Bölümler</p>
+                    <p className="text-2xl font-bold mb-6">Sezonlar</p>
+                    <div className="flex gap-3 mb-6">
+                        {["Sezon 1", "Sezon 2", "Sezon 3"].map((season, index) => ( //jikan api de sezon bilgisi yoktu
+                            <div key={index} tv-focus="true" tabIndex={0} className="px-4 py-1 focus:scale-110 outline-0 transition-all rounded-full bg-red-500 text-white font-semibold text-sm shadow-md">
+                                {season}
+                            </div>
+                        ))}
+                    </div>
+                    <p className="text-2xl font-bold">Bölümler</p>
                     <div className="flex overflow-x-auto no-scrollbar py-10 px-2 scroll-smooth">
                         {Array.from({ length: anime.episodes || 12 }).map((_, index) => {
                             return (
