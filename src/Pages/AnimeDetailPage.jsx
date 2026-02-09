@@ -75,7 +75,7 @@ const AnimeDetailPage = () => {
                                     <div className="bg-pink-600 rounded-t-2xl p-2 flex justify-between text-white font-bold">
                                         <span>EP{index + 1}</span>
                                         <span className="truncate ml-2 mr-2 text-[12px]">{anime.title}</span>
-                                        <span className="text-[10px] flex items-center">{anime.duration?.split(" ")[0] || "24m"}</span>
+                                        <span className="text-[10px] flex items-center">{anime.duration?.split(" ")[0] || "24m"}</span>  
                                     </div>
                                 </div>
                             );
