@@ -47,7 +47,7 @@ const AnimeContainer = ({ name }) => {
 
             <div ref={scrollRef} className="mt-5 flex items-center overflow-x-hidden scroll-smooth p-5 -m-5">
                 {!loading && animeList.map((anime) => (
-                    <div key={anime.mal_id} onClick={() => {playAudioOpen(); navigate('/Anime');}} tv-focused="playAudioOpen()" tv-enter="navigate('/Anime')" tv-focus="true" tabIndex={0} className="relative min-w-60 h-90 bg-white rounded-2xl mr-5 overflow-hidden outline-none transition-all duration-300 focus:scale-110 focus:z-50 focus:ring-4 focus:ring-[#E74FA3] cursor-pointer">
+                    <div key={anime.mal_id} tv-focused="playAudioOpen()" tv-enter={`navigate("/Anime/${anime.mal_id}")`} tv-focus="true" tabIndex={0} className="relative min-w-60 h-90 bg-white rounded-2xl mr-5 overflow-hidden outline-none transition-all duration-300 focus:scale-110 focus:z-50 focus:ring-4 focus:ring-[#E74FA3] cursor-pointer">
                         <img src={anime.images.jpg.image_url} className="h-full w-full object-cover rounded-2xl" alt={anime.title}/>
                         <div className="absolute text-[15px] flex items-center top-2 right-2 z-20 bg-black/60 p-1 rounded-md">
                             <TiStar color="yellow" size={20} />

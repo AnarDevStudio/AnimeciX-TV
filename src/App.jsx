@@ -17,7 +17,7 @@ class App extends React.Component{
       <Navbar/>
       <Routes>
         <Route path="/" element={<HomePage/>}/>
-        <Route path="/Anime" element={<AnimeDetailPage/>}/>
+        <Route path="/Anime/:id" element={<AnimeDetailPage/>}/>
       </Routes>
       </>
     )
