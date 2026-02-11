@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { IoMdPlay } from "react-icons/io";
 import { TbInfoCircleFilled } from "react-icons/tb";
 import { useParams } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const DetailContainer = () => {
     const [anime, setAnime] = useState()
@@ -72,11 +73,12 @@ const DetailContainer = () => {
                                     onFocus={(e) => e.target.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })}
                                     className="h-40 shrink-0 w-72 outline-none border-[1px] border-black transition-all duration-300 focus:scale-110 focus:border-pink-500 rounded-2xl bg-[#1a1a1a] mr-6 cursor-pointer"
                                 >
-                                    <div className="bg-pink-600 rounded-t-2xl p-2 flex justify-between text-white font-bold">
+
+                                    <Link  className="bg-pink-600 rounded-t-2xl p-2 flex justify-between text-white font-bold">
                                         <span>EP{index + 1}</span>
                                         <span className="truncate ml-2 mr-2 text-[12px]">{anime.title}</span>
                                         <span className="text-[10px] flex items-center">{anime.duration?.split(" ")[0] || "24m"}</span>  
-                                    </div>
+                                    </Link>
                                 </div>
                             );
                         })}
