@@ -11,7 +11,7 @@ class App extends React.Component{
   componentDidMount(){
     tvController().init();
   }
-  //daw tug awd
+  //daw tug awd qwe
   render(){
     return(
       <> 
