@@ -5,6 +5,7 @@ import Navbar from "./Components/Navbar";
 import { tvController } from "tvcontroller-javascript";
 import { Routes, Route } from "react-router-dom";
 import AnimeWatchPage from "./Pages/AnimeWatchPage"
+import AuthPage from './Pages/AuthPage'
 
 class App extends React.Component{
 
@@ -20,6 +21,7 @@ class App extends React.Component{
         <Route path="/" element={<HomePage/>}/>
         <Route path="/Anime/:id" element={<AnimeDetailPage/>}/>
         <Route path="/Anime/watch/" element={<AnimeWatchPage/>}/>
+        <Route path="/Auth/:metod" element={<AuthPage/>}/>
       </Routes>
       </>
     )
